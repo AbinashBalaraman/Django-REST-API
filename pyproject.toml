@@ -1,7 +1,12 @@
 [project]
-name = "restapi"
-version = "0.1.0"
-description = "Add your description here"
-readme = "README.md"
-requires-python = ">=3.11"
-dependencies = []
+name = "drinks-rest-api"
+version = "0.2.0"
+description = "Owner-scoped Django REST catalog and asynchronous webhook receipts"
+requires-python = ">=3.10"
+dynamic = ["dependencies"]
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
+
+[tool.setuptools.packages.find]
+include = ["service*", "catalog*"]
